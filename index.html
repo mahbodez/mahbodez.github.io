@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mahbod Issaiy · Physician &amp; AI Researcher</title>
+  <meta name="description" content="Mahbod Issaiy, M.D. Physician and PhD student at Universitat de Barcelona working on deep learning for medical imaging, stroke imaging, computational hemodynamics and physics-based X-ray simulation." />
+  <meta name="author" content="Mahbod Issaiy" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Mahbod Issaiy · Physician & AI Researcher" />
+  <meta property="og:description" content="Deep learning for medical imaging, stroke imaging, computational hemodynamics and X-ray simulation." />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#cfd0d6" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <!-- Apple devices use San Francisco via the system font stack; Inter is the fallback elsewhere. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Apply the saved or system theme before first paint.
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahbod Issaiy",
+    "honorificSuffix": "M.D.",
+    "jobTitle": "PhD student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Universitat de Barcelona" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tehran University of Medical Sciences" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES" },
+    "sameAs": [
+      "https://www.linkedin.com/in/mahbod-issaiy-a02b27aa",
+      "https://github.com/mahbodez",
+      "https://orcid.org/0000-0002-6407-5779"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Live fluid simulation behind the whole page (decorative, not interactive). -->
+  <canvas class="fluid-bg" id="flow" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Home">
+        <span class="mono-badge" aria-hidden="true">MI</span>
+        <span class="nav__name">Mahbod Issaiy</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+      </button>
+      <button class="icon-btn nav__menu" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <div class="hero__portrait" id="portrait"></div>
+        <p class="eyebrow grad-text">Physician-scientist in medical imaging</p>
+        <h1 class="hero__title">Mahbod Issaiy<span class="hero__suffix">, M.D.</span></h1>
+        <p class="hero__lede">
+          I develop <strong>deep-learning</strong> and <strong>physics-based</strong> methods for medical imaging,
+          including MRI-to-CT synthesis, patient-specific hemodynamic modelling and real-time X-ray simulation.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#publications">View publications</a>
+          <a class="btn" href="#projects">View software</a>
+        </div>
+        <ul class="social" id="social" aria-label="Profiles"></ul>
+        <p class="hero__place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          Barcelona · Doctoral researcher, Universitat de Barcelona
+        </p>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats container" aria-label="At a glance">
+      <div class="stat"><span class="stat__num" data-count="pubs">0</span><span class="stat__label">Peer-reviewed publications</span></div>
+      <div class="stat"><span class="stat__num" data-count="first">0</span><span class="stat__label">First-author papers</span></div>
+      <div class="stat"><span class="stat__num" data-count="repos">0</span><span class="stat__label">Open-source projects</span></div>
+      <div class="stat"><span class="stat__num" data-count="pypi">0</span><span class="stat__label">Packages on PyPI</span></div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about">
+      <header class="section__head">
+        <p class="kicker">About</p>
+        <h2>Where medicine, computation and physics meet.</h2>
+      </header>
+      <div class="about">
+        <div class="tile about__text reveal">
+          <p>
+            I am a physician and researcher with training in medicine and a long-standing background in programming
+            and electronics. I received my M.D. from Tehran University of Medical Sciences in 2021,
+            practised as a general practitioner, and then spent three and a half years as a researcher at the
+            Advanced Diagnostic and Interventional Radiology Research Center (ADIR).
+          </p>
+          <p>
+            Since 2026 I have been a doctoral student at the Universitat de Barcelona. My research
+            approaches clinical questions with machine learning and physical modelling: synthesis of CT from MRI,
+            simulation of embolus transport in stroke, geometry-aware segmentation, and the research software that
+            supports these studies.
+          </p>
+          <h3 class="mini-title">Beyond research</h3>
+          <p>
+            Outside the lab I read widely and follow a number of podcasts. I also write software for its own sake,
+            play video games, and keep up my work in electronics, from microcontroller programming to FPGA development
+            and hardware design.
+          </p>
+          <ul class="chips chips--quiet" id="hobbies" aria-label="Interests outside research"></ul>
+          <p class="about__collab">Open to collaborations in medical imaging and computational medicine</p>
+        </div>
+        <aside class="tile about__side reveal">
+          <h3 class="mini-title">Research interests</h3>
+          <ul class="chips" id="interests"></ul>
+          <h3 class="mini-title">Publications per year</h3>
+          <figure class="yearchart" id="yearChart" aria-label="Publications per year"></figure>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Research highlights -->
+    <section class="section container" id="research">
+      <header class="section__head">
+        <p class="kicker">Research</p>
+        <h2>Selected first-author work.</h2>
+        <p class="section__sub">Generative modelling, computational hemodynamics, geometric deep learning and evidence synthesis.</p>
+      </header>
+      <div class="highlights" id="highlights"></div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section container" id="publications">
+      <header class="section__head">
+        <p class="kicker">Publications</p>
+        <h2>Peer-reviewed articles.</h2>
+        <p class="section__sub">Indexed automatically from PubMed, ORCID and Crossref.</p>
+        <div class="section__actions" id="pubLinks"></div>
+      </header>
+      <div class="pub-controls">
+        <div class="filters" id="pubFilters" role="group" aria-label="Filter publications"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <input id="pubSearch" type="search" placeholder="Search titles, journals, co-authors" aria-label="Search publications" />
+        </label>
+      </div>
+      <p class="pub-count" id="pubCount" aria-live="polite"></p>
+      <div class="publist" id="publist"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section container" id="projects">
+      <header class="section__head">
+        <p class="kicker">Open source</p>
+        <h2>Research software.</h2>
+        <p class="section__sub">Simulation engines, medical-imaging pipelines and supporting tools, released as open source.</p>
+        <div class="section__actions">
+          <a class="link-more" href="https://github.com/mahbodez?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
+        </div>
+      </header>
+      <div class="featured" id="featured"></div>
+      <div class="project-groups" id="projectGroups"></div>
+      <div class="datasets">
+        <h3 class="mini-title">Datasets and software releases</h3>
+        <ul id="datasets"></ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section container" id="experience">
+      <header class="section__head">
+        <p class="kicker">Experience</p>
+        <h2>Education and experience.</h2>
+      </header>
+      <div class="exp">
+        <ol class="timeline reveal" id="timeline"></ol>
+        <div class="skills" id="skills"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container contact" id="contact">
+      <div class="contact__card reveal">
+        <p class="kicker">Contact</p>
+        <h2>Collaboration and enquiries.</h2>
+        <p>I welcome enquiries about research collaborations, medical-imaging projects and open-source software.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" id="emailBtn" href="#">Send an email</a>
+          <a class="btn" id="linkedinBtn" href="#" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Copyright © <span id="year"></span> Mahbod Issaiy. Barcelona.</p>
+      <p id="synced">Built with HTML, CSS and JavaScript. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/generated.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

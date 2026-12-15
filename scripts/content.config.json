@@ -1,0 +1,11 @@
+{
+  "github": "mahbodez",
+  "excludeRepos": ["mahbodez", "mahbod.github.io", "mahbodez.github.io"],
+  "pubmedQuery": "Issaiy M[Author]",
+  "orcid": "0000-0002-6407-5779",
+  "authorPattern": "Issaiy",
+  "excludeDois": [],
+  "pypi": ["richtqdm", "logic-lang"],
+  "zenodoQuery": "creators.name:Issaiy",
+  "zenodoCreatorPattern": "Issaiy, Mahbod|Mahbod Issaiy"
+}
