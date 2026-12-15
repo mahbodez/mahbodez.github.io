@@ -489,18 +489,18 @@ window.GENERATED = {
   ],
   "datasets": [
     {
-      "title": "STL Files for Non-stenotic Carotid Plaques Hemodynamic Simulation",
-      "type": "Other",
-      "date": "2025-12-27",
-      "doi": "10.5281/zenodo.18066546",
-      "url": "https://doi.org/10.5281/zenodo.18066546"
-    },
-    {
       "title": "ChatGPT Screener",
       "type": "Software",
       "date": "2024-03-10",
       "doi": "10.5281/zenodo.10801229",
       "url": "https://doi.org/10.5281/zenodo.10801229"
+    },
+    {
+      "title": "STL Files for Non-stenotic Carotid Plaques Hemodynamic Simulation",
+      "type": "Other",
+      "date": "2025-12-27",
+      "doi": "10.5281/zenodo.18066546",
+      "url": "https://doi.org/10.5281/zenodo.18066546"
     }
   ]
 };
