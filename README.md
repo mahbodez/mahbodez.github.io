@@ -9,9 +9,10 @@ A static site: plain HTML, CSS and JavaScript with no build step. It updates its
 ```
 index.html                         page shell and section layout
 assets/css/style.css               styles (dark and light themes)
-assets/js/data.js                  hand-written content: highlights, interests, hobbies, experience, skills, project blurbs (the bio text is in index.html)
+assets/js/data.js                  hand-written content: highlights, interests, hobbies, experience, skills, talks, languages, certificates, project blurbs (the bio text is in index.html)
 assets/js/generated.js             fetched content (do not edit by hand)
 assets/js/main.js                  rendering, filters, chart, background fluid simulation
+assets/js/glass.js                 fluid sampling and refraction for visible glass surfaces
 assets/img/                        favicon and project images
 scripts/update-content.mjs         fetches the data behind generated.js
 scripts/content.config.json        ORCID id, PubMed query, GitHub user, PyPI packages, exclusions
@@ -20,7 +21,9 @@ scripts/content.config.json        ORCID id, PubMed query, GitHub user, PyPI pac
 
 ## Background simulation
 
-A live lattice-Boltzmann (D2Q9) fluid simulation fills the page background. It is purely decorative: it does not react to the page, the pointer or scrolling. Fluid enters at the left edge and leaves through an open outlet on the right; the top and bottom wrap around. Nothing inside the domain is forced. The only input is the inlet velocity, randomised with fractal noise: six octaves along the edge, each drifting at random in time, sharpened into faster and slower streams. The shear layers between those streams roll up into eddies on their own as the fluid crosses the screen. Colour shows vorticity. It runs on the CPU on a coarse grid of about 22,000 cells (9,000 on phones). The grid is upscaled and blurred by about one cell on the GPU to hide its blockiness, and the simulation pauses while the tab is hidden. With reduced motion turned on, it shows a single still frame.
+A live lattice-Boltzmann (D2Q9) fluid simulation fills the page background. Clicking the background sends a single soft ripple outward from the click point. Links and form controls do not trigger it. Scroll feedback is currently disabled by SCROLL_FEEDBACK in assets/js/main.js. Both colours enter in alternating streams along the top and flow toward the open bottom. The left and right edges are stationary no-slip walls. Half-way bounce-back reverses incoming lattice populations at each wall, and a zero normal concentration gradient keeps the liquids from diffusing through the walls. The simulation aligns these boundaries with the visible page edges and pads the image separately for blur.
+
+Five drifting waves vary the inlet velocity, which tapers to zero at the sides. Six overlapping waves stir broad swirls inside the channel. A gentle controller maintains the mean downward flow against wall drag. The boundaries between streams drift slowly. The simulation tracks the blue fraction in each cell, carries it with the local velocity and lets it diffuse gradually into neighbouring cells. An even mix appears indigo. Viscosity increases where the two liquids meet, so adjacent streams drag each other along. INTERFACE_NU controls this extra friction independently of colour diffusion. The diffusion rate is controlled by DIFFUSIVITY in assets/js/main.js. Brightness normally follows flow speed, equalised against a running histogram with a contrast limit to keep calm regions smooth. It runs on the CPU on a coarse grid of about 22,000 cells (9,000 on phones, and 40% fewer on devices with four or fewer cores or 4 GB or less memory), with streaming and collision fused into one pass per step. The grid is drawn, blurred by about one cell, into a canvas at a third of the screen resolution, which the browser stretches to full size, and it follows the display refresh rate up to 30 frames per second on average. It targets 120 simulation steps per second and limits each frame to six steps to avoid bursts of work after a stall. The simulation pauses while the tab is hidden. With reduced motion or data saver turned on, it shows a single still frame. To keep text readable, the hero and section headings sit on wide, faint pools of the page colour, and the cards use thicker frosted glass.
 
 ## How auto-updating works
 

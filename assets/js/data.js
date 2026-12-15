@@ -22,13 +22,16 @@ window.PORTFOLIO = {
 
   interests: [
     "Medical image analysis",
+    "Computer vision",
     "Deep learning for MRI & CT",
-    "Synthetic CT / image translation",
-    "Stroke & neurovascular imaging",
+    "Generative models & image translation",
+    "Multimodal (image–text) models",
+    "Large language models",
+    "Bayesian inference",
     "Computational hemodynamics (CFD)",
+    "Stroke & neurovascular imaging",
     "Physics-based X-ray simulation",
     "Neuro-symbolic & logic constraints",
-    "LLMs for evidence synthesis",
   ],
 
   // Interests outside research, shown under "Beyond research" in the About section.
@@ -41,19 +44,23 @@ window.PORTFOLIO = {
     },
     {
       group: "Medical imaging",
-      items: ["MRI & CT", "DICOM / NIfTI", "MRI→CT registration", "3D Slicer segmentation", "Preprocessing pipelines", "Coordinate re-parameterisation"],
+      items: ["MRI & CT", "DICOM / NIfTI", "Registration (ANTs)", "3D Slicer segmentation", "Preprocessing pipelines", "Coordinate re-parameterisation"],
     },
     {
       group: "Simulation & graphics",
-      items: ["CFD hemodynamics", "3D modelling", "3D rendering", "OpenGL & GLSL", "PySide6 / Qt"],
+      items: ["CFD hemodynamics", "COMSOL Multiphysics", "3D modelling", "3D rendering", "3ds Max", "Fusion 360", "Inkscape", "OpenGL & GLSL", "PySide6 / Qt"],
     },
     {
       group: "Research methods",
-      items: ["Systematic reviews", "Meta-analysis", "DAGs", "Stata", "Bayesian modelling", "Study design"],
+      items: ["Systematic reviews", "Meta-analysis", "DAGs", "Bayesian modelling", "Stata", "SPSS", "Study design"],
     },
     {
       group: "Languages & tools",
-      items: ["Python", "C", "C#", "Verilog", "GLSL", "Git"],
+      items: ["Python", "C", "C++", "C#", "Verilog", "GLSL", "Git"],
+    },
+    {
+      group: "Electronics & hardware",
+      items: ["Microcontroller programming", "FPGA design", "Circuit design"],
     },
   ],
 
@@ -67,6 +74,16 @@ window.PORTFOLIO = {
       start: "Jun 2026",
       end: "Present",
       points: [],
+    },
+    {
+      kind: "honor",
+      role: "Top-ranked participant, LISA 2025 Challenge",
+      org: "Low-Field Pediatric Brain MRI Segmentation, MICCAI 2025",
+      url: "",
+      place: "Daejeon, South Korea",
+      start: "2025",
+      end: "",
+      points: ["Competed as a single-member team; the method was published in Lecture Notes in Computer Science."],
     },
     {
       kind: "work",
@@ -99,7 +116,7 @@ window.PORTFOLIO = {
       url: "https://en.tums.ac.ir/",
       place: "Tehran, Iran",
       start: "2014",
-      end: "2021",
+      end: "2022",
       points: [],
     },
     {
@@ -113,6 +130,36 @@ window.PORTFOLIO = {
       points: ["Ranked 30th among more than 500,000 candidates nationwide, within the top 0.01%."],
     },
   ],
+
+  // Shown below the timeline in the Experience section.
+  activities: {
+    talks: [
+      {
+        title: "Modeling the journey of cardiac emboli: a computational fluid dynamics approach to stroke",
+        venue: "16th International Iranian Stroke Congress",
+        date: "Oct 2024",
+        note: "Oral presentation, first author and presenter",
+      },
+    ],
+    languages: [
+      { name: "Persian", level: "Native" },
+      { name: "English", level: "Full professional" },
+      { name: "French", level: "A2" },
+      { name: "Spanish", level: "A1" },
+    ],
+    certificates: [
+      { name: "Mathematics for Machine Learning", issuer: "Coursera specialization" },
+      { name: "Machine Learning", issuer: "Coursera specialization" },
+      { name: "AI for Medicine", issuer: "Coursera specialization" },
+      { name: "Generative Adversarial Networks (GANs)", issuer: "Coursera specialization" },
+      { name: "Generative AI with Large Language Models", issuer: "DeepLearning.AI" },
+      { name: "Diffusion Models", issuer: "DeepLearning.AI" },
+      { name: "LangChain for LLM Application Development", issuer: "DeepLearning.AI" },
+      { name: "ChatGPT Prompt Engineering for Developers", issuer: "DeepLearning.AI" },
+      { name: "Statistics", issuer: "Coursera" },
+      { name: "Epidemiology", issuer: "Coursera" },
+    ],
+  },
 
   // Research highlights shown as feature cards (first-author work).
   highlights: [
@@ -134,7 +181,7 @@ window.PORTFOLIO = {
       title: "Coordinate transformations make segmentation models more data-efficient",
       venue: "LNCS · LISA 2025 challenge · 2026",
       doi: "10.1007/978-3-032-14417-1_7",
-      text: "Re-parameterising low-field pediatric brain MRI into spherical and ellipsoidal grids before segmentation. Sole-author paper with open training code.",
+      text: "Re-parameterising low-field pediatric brain MRI into spherical and ellipsoidal grids before segmentation. Top-ranked single-member entry in the LISA 2025 challenge at MICCAI; sole-author paper with open training code.",
       tag: "Geometry",
       code: "https://github.com/mahbodez/LISA25-public",
     },
