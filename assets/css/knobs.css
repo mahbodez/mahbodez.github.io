@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Tuning knobs
+   Every adjustable setting of the liquid glass, the motion and the background
+   fluid, in one place. The stylesheet uses these as CSS variables, and main.js
+   and glass.js read their numbers from here, so nothing needs changing in code.
+
+   - Knobs in :root apply to both themes. The scripts read them once, at page
+     load (reload to see a change).
+   - Knobs in the two theme blocks below can differ per theme. They are read
+     live, so a change shows on the next theme switch or repaint.
+   - Units are written out where they matter (px, ms); the scripts only use the
+     number. Colours can be hex or rgb()/rgba().
+
+   The colour palette itself (text, surfaces, accent) is at the top of style.css.
+   ========================================================================== */
+
+:root {
+  /* ---------- Glass: shape of the lens (glass.js) ---------- */
+  /* Every pane is flat in the middle with a rounded bevel along its rim. Only the
+     bevel bends light, so these decide how strong the refraction looks. */
+  --lens-bevel: 20px;            /* widest the bevel gets. Wider = refraction reaches further in from the edge */
+  --lens-bevel-share: .15;       /* bevel width cap as a fraction of the pane's height, so small pills stay thin */
+  --lens-bend: 1.2;              /* how far the bevel shifts the view, in bevel widths. Higher = thicker, stronger
+                                    lens (the "refraction index"). 0 = flat glass, no refraction */
+  --lens-dispersion: .29;        /* rainbow fringes on the bevel of cards and pills: red bends this much less than
+                                    green, blue this much more. 0 = no colour split */
+  --lens-dispersion-page: .15;   /* the same, for page content seen through the nav (Chromium only). Kept lower
+                                    because sharp text splits into wide rainbows */
+
+  /* ---------- Glass: frost ---------- */
+  /* Modelled on a finely roughened surface: part of the light passes straight
+     through (a sharp core) and the rest scatters into a soft halo. Used by the nav,
+     which floats over the page. The cards refract the already blurry fluid. */
+  --frost-clear: .2;             /* share of light that passes unscattered. 1 = clear glass, 0 = fully frosted */
+  --frost-blur: 2px;             /* width of the scattered halo ("coarse blur"). Larger = milkier */
+  --frost-sharp: .67px;          /* softening of the sharp core ("sharp blur", Chromium only). Stops refracted text
+                                    from looking jagged; above ~1px text starts to look out of focus */
+
+  /* ---------- Glass: how much fluid shows through ---------- */
+  /* Each pane shows the refracted fluid at this share over its own colour, times
+     the theme's --glass-transmission (the result is capped at 1). */
+  --lens-mix-pane: .31;          /* cards, pills, filters, search */
+  --lens-mix-button: .13;        /* the blue primary button (kept low so it stays blue) */
+  --lens-mix-nav: .12;           /* the nav, only in browsers without SVG backdrop filters */
+  --menu-density: 82%;           /* opacity of the pane colour in the mobile dropdown menu. A menu is read line by
+                                    line, so it is denser than the bar */
+
+  /* ---------- Selection thumb (filters and nav links) ---------- */
+  --thumb-saturate: 1.5;         /* how much richer the colours behind the thumb get (1 = unchanged) */
+  --thumb-brighten: 1.06;        /* how much brighter the glass behind the thumb gets (1 = unchanged) */
+  --thumb-shadow: rgba(0, 0, 0, .3); /* soft contact shadow under the thumb */
+
+  /* ---------- Search field focus ---------- */
+  --focus-rim: 70%;              /* accent strength of the thin rim that lights up */
+  --focus-inner: 30%;            /* accent strength of the light gathering inside the field */
+  --focus-bloom: 60%;            /* accent strength of the soft bloom around the field */
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.25, .1, .25, 1); /* hovers, fades and colour changes */
+  --spring: cubic-bezier(.2, .8, .2, 1); /* things that move into place (list items, reveals) */
+  --glide-ms: 560ms;             /* time the selection thumb takes to settle on a new item */
+  --glide-stretch: 1.7;          /* how much the thumb stretches toward the new item while gliding: the leading
+                                    edge is this many times quicker than the trailing one. 1 = rigid */
+  --list-in-ms: 480ms;           /* fade-and-rise time of a publication year group after a filter change */
+  --list-stagger-ms: 70ms;       /* delay between one year group and the next (rows inside follow at half this) */
+  --wave-speed: 1.68;            /* theme switch: speed of the wave front, in px per ms */
+  --wave-pop: 90px;              /* theme switch: extra distance the wave covers in its first instants */
+  --wave-pop-ms: 100ms;          /* theme switch: how quickly that first pop happens */
+
+  /* ---------- Background fluid: flow (fluid.js, which gets these from main.js) ---------- */
+  /* Lattice units are per grid cell and per simulation step. Stay near these
+     values: too fast or too thin a fluid makes the simulation blow up. */
+  --fluid-speed: .09;            /* mean inflow speed. Higher = livelier flow (keep below ~.12) */
+  --fluid-viscosity: .01;        /* thickness of the fluid. Lower = finer, busier swirls (keep above ~.005) */
+  --fluid-interface-viscosity: .025; /* extra thickness where the two colours meet. Higher = smoother seams */
+  --fluid-stream-sharpness: 5;   /* how crisply the inflow splits into fast and slow streams. Softer = thicker shear
+                                    layers that roll up into fewer, larger eddies */
+  --fluid-slowest-stream: .6;    /* slowest inflow stream, as a fraction of --fluid-speed */
+  --fluid-swirl: .00015;         /* strength of the slow, broad stirring that folds the streams into swirls */
+  --fluid-swirl-drag: .0016;     /* gentle drag that stops any one eddy from building up too much momentum */
+  --fluid-mixing: .005;          /* how fast the two colours blend into each other. 0 = they never mix */
+  --fluid-contrast: 3;           /* contrast limit of the brightness equaliser. Higher = more contrast, but large calm
+                                    areas get blotchy */
+  --fluid-scroll-feedback: 0;    /* 1 = scrolling the page pushes the fluid along, 0 = off */
+  --fluid-scroll-coupling: .085; /* with feedback on: share of the page's speed passed to the fluid */
+  --fluid-scroll-carry: .32;     /* with feedback on: extra share carried by the central stream */
+
+  /* ---------- Background fluid: cost ---------- */
+  --fluid-steps-per-sec: 120;    /* simulation speed. Higher = the flow evolves faster, at more CPU */
+  --fluid-fps: 30;               /* redraws per second of the fluid (and of the glass that samples it) */
+  --fluid-cells: 22000;          /* grid cells on wide screens. More = finer detail, at more CPU */
+  --fluid-cells-phone: 9000;     /* grid cells on screens narrower than 700px */
+  --fluid-cells-low-end: .6;     /* cell budget multiplier on devices with 4 or fewer cores or 4 GB or less memory */
+}
+
+[data-theme="dark"] {
+  /* ---------- Glass ---------- */
+  --glass-transmission: 2.6;     /* overall see-through-ness of glass. Multiplies the --lens-mix-* values above.
+                                    Higher = more fluid, less pane colour */
+  --glass-tint: rgba(70, 135, 255, .07); /* faint colour cast of all glass. The alpha is the strength */
+  --glass-rim: 1;                /* strength of the bright reflections along the top and bottom rims */
+  --glint: rgba(255, 255, 255, .33);     /* hairline highlight along the top edge of each pane */
+  --glass-edge: rgba(255, 255, 255, .21); /* hairline along the bottom edge */
+  --glass-shadow: 0 7px 22px -9px rgba(0, 0, 18, .46); /* drop shadow under panes */
+  --nav-tint: rgba(22, 22, 24, .377);    /* colour and density of the nav glass over the page. Higher alpha = less
+                                            page shows through */
+  /* Selection thumb: a small pane of glass on top of the bar. */
+  --thumb-hi: rgba(255, 255, 255, .15);  /* sheen at the top of the thumb */
+  --thumb-lo: rgba(255, 255, 255, .04);  /* sheen at the bottom */
+  --thumb-rim: rgba(255, 255, 255, .42); /* bright specular line along the top rim */
+  --thumb-rim-low: rgba(255, 255, 255, .12); /* softer line along the bottom rim */
+  --thumb-edge: rgba(255, 255, 255, .07); /* hairline outline */
+  --thumb-glow: rgba(255, 255, 255, .06); /* light gathering inside the thumb */
+
+  /* ---------- Fluid colours ---------- */
+  --fluid-calm: #1a1830;         /* colour of the slowest flow (deep indigo-grey, never black) */
+  --fluid-liquid-a: #bf5af2;     /* the first liquid (purple) */
+  --fluid-liquid-mix: #8f6bff;   /* where the two liquids are evenly mixed (indigo) */
+  --fluid-liquid-b: #2997ff;     /* the second liquid (blue) */
+  --fluid-depth: 1;              /* how far the fastest flow goes from the calm colour toward the liquid colour */
+  --fluid-lift: .12;             /* how much the fastest flow lifts toward white */
+
+  /* ---------- Theme switch wave (when switching TO this theme) ---------- */
+  --wave-rim: #2997ff, #bf5af2, #64d2ff, #2997ff; /* iridescent colours that slide along the wave front */
+  --wave-core: rgba(255, 255, 255, .9);  /* bright line at the very front */
+  --wave-glow: rgba(110, 140, 255, .9);  /* glow around the front */
+}
+
+[data-theme="light"] {
+  /* ---------- Glass ---------- */
+  --glass-transmission: 2.8;
+  --glass-tint: rgba(45, 110, 255, .06);
+  --glass-rim: .45;              /* the pale backdrop makes a full-strength rim read as an outline */
+  --glint: rgba(255, 255, 255, .42);
+  --glass-edge: rgba(255, 255, 255, .25);
+  --glass-shadow: 0 8px 24px -11px rgba(31, 26, 72, .29);
+  --nav-tint: rgba(221, 222, 227, .322);
+  --thumb-hi: rgba(255, 255, 255, .3);
+  --thumb-lo: rgba(255, 255, 255, .07);
+  --thumb-rim: rgba(255, 255, 255, .7);
+  --thumb-rim-low: rgba(255, 255, 255, .22);
+  --thumb-edge: rgba(255, 255, 255, .16);
+  --thumb-glow: rgba(255, 255, 255, .1);
+
+  /* ---------- Fluid colours ---------- */
+  --fluid-calm: #c6c7cf;         /* a little below the page background, never white */
+  --fluid-liquid-a: #7d2fa6;
+  --fluid-liquid-mix: #5b3fc4;
+  --fluid-liquid-b: #0058b8;
+  --fluid-depth: .66;
+  --fluid-lift: 0;
+
+  /* ---------- Theme switch wave ---------- */
+  --wave-rim: #0a6fe0, #8e3fd6, #1aa3d9, #0a6fe0;
+  --wave-core: rgba(255, 255, 255, .95);
+  --wave-glow: rgba(70, 90, 220, .55);
+}

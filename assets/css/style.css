@@ -10,8 +10,7 @@
   --r-lg: 22px;
   --r-md: 16px;
   --maxw: 1080px;
-  --ease: cubic-bezier(.25, .1, .25, 1);
-  --spring: cubic-bezier(.2, .8, .2, 1);
+  /* Glass, motion and fluid settings (and --ease, --spring) are in knobs.css. */
 }
 
 [data-theme="dark"] {
@@ -38,12 +37,8 @@
   --shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
   --glass: rgba(12, 14, 28, .54);
   --control: rgba(20, 23, 40, .38);
-  --glint: rgba(255,255,255,.33);
-  --glass-shadow: 0 7px 22px -9px rgba(0, 0, 18, .46);
-  --glass-transmission: 1.9;
   --glass-2: rgba(255, 255, 255, .07);   /* chips and hover rows on glass */
   --glass-3: rgba(255, 255, 255, .13);   /* selected segment */
-  --glass-edge: rgba(255, 255, 255, .21);
   --glass-hi: rgba(255, 255, 255, .12);
   --grad: linear-gradient(90deg, #2997ff 0%, #8f6bff 50%, #bf5af2 100%);
   color-scheme: dark;
@@ -74,12 +69,8 @@
   --shadow: 0 22px 50px -30px rgba(0, 0, 0, .45);
   --glass: rgba(246, 248, 255, .57);
   --control: rgba(250, 252, 255, .42);
-  --glint: rgba(255,255,255,.42);
-  --glass-shadow: 0 8px 24px -11px rgba(31, 26, 72, .29);
-  --glass-transmission: 2.26;
   --glass-2: rgba(255, 255, 255, .16);
   --glass-3: rgba(255, 255, 255, .48);
-  --glass-edge: rgba(255, 255, 255, .25);
   --glass-hi: rgba(255, 255, 255, .15);
   --grad: linear-gradient(90deg, #0058b8 0%, #5b3fc4 50%, #7d2fa6 100%);
   color-scheme: light;
@@ -123,9 +114,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .nav__links a { font-size: 13px; color: var(--text-2); padding: 6px 12px; border-radius: 980px; transition: color .2s var(--ease); letter-spacing: -.01em; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--text); }
 .nav__links a.is-active { background: var(--glass-3); box-shadow: inset 0 1px var(--glass-edge), inset 0 -1px var(--glass-hi); }
-.icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 980px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; transition: color .2s, background-color .2s; }
+.icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 980px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; transition: color .2s, background-color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .icon-btn:hover { color: var(--text); background: var(--surface-2); }
-.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn svg { width: 18px; height: 18px; transition: transform .2s var(--spring); }
+/* Instant feedback on touch, before the theme wave starts. */
+.icon-btn:active svg { transform: scale(.84); transition-duration: .06s; }
 [data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
 .nav__menu { display: none; }
 
@@ -246,8 +239,57 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .filter[aria-pressed="true"] { background: var(--surface-3); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
 [data-theme="light"] .filter[aria-pressed="true"] { background: #eeeff2; }
 .filter .n { color: var(--muted); margin-left: 5px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Sliding selection thumb (see slidingThumb in main.js) ----------
+   One highlight per group glides between items; the items' own highlight is
+   switched off while it is there. The glide itself is a script animation; CSS
+   only fades the thumb in and out. */
+.has-thumb { position: relative; }
+.has-thumb > :not(.seg-thumb, .glass-layer, .glass-reflection) { position: relative; z-index: 1; }
+.seg-thumb {
+  position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
+  border-radius: 980px; opacity: 0; transition: opacity .25s var(--ease);
+  will-change: transform;
+}
+.seg-thumb.is-on { opacity: 1; }
+/* A small pane of glass, not a solid chip: a faint top-lit sheen instead of a fill,
+   a bright specular line along the top rim and a softer one along the bottom, a
+   hairline edge, light gathering inside, a soft contact shadow, and the glass
+   behind it slightly denser (more saturated and brighter), as through a thicker
+   lens. Colours and strengths: --thumb-* in knobs.css. */
+.seg-thumb {
+  background: linear-gradient(180deg, var(--thumb-hi), var(--thumb-lo)), linear-gradient(var(--glass-tint), var(--glass-tint));
+  box-shadow:
+    inset 0 1px 0 var(--thumb-rim),
+    inset 0 -1px 0 var(--thumb-rim-low),
+    inset 0 0 0 1px var(--thumb-edge),
+    inset 0 0 10px var(--thumb-glow),
+    0 3px 10px -4px var(--thumb-shadow);
+  -webkit-backdrop-filter: saturate(var(--thumb-saturate)) brightness(var(--thumb-brighten));
+  backdrop-filter: saturate(var(--thumb-saturate)) brightness(var(--thumb-brighten));
+}
+.filters.has-thumb .filter[aria-pressed="true"], .nav__links.has-thumb a.is-active { background: transparent; box-shadow: none; }
+/* While the publication list changes height, new content stays inside it. */
+.publist.is-resizing { overflow: clip; overflow-clip-margin: 48px; }
 .search { display: flex; align-items: center; gap: 8px; min-width: 280px; height: 40px; padding: 0 14px; border-radius: 980px; background: var(--surface); color: var(--muted); }
-.search:focus-within { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent); }
+/* Focus, the liquid-glass way: no hard ring around the field. The glass itself lights
+   up: a faintly tinted rim, light gathering inside the glass, a soft bloom around it,
+   and a brighter lens. Still clearly visible for keyboard users. */
+/* The inner light sits on ::after because the glass lens is painted above the
+   field's own inset shadows. */
+.search { position: relative; transition: box-shadow .35s var(--ease); }
+.search::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--accent) var(--focus-rim), transparent),
+    inset 0 0 18px color-mix(in srgb, var(--accent) var(--focus-inner), transparent);
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.search:focus-within::after { opacity: 1; }
+.search:focus-within {
+  outline: none;
+  box-shadow: var(--glass-shadow), 0 0 26px -4px color-mix(in srgb, var(--accent) var(--focus-bloom), transparent);
+}
 .search svg { width: 16px; height: 16px; flex: none; }
 .search input { border: 0; outline: 0; background: transparent; color: var(--text); font: 15px var(--font); letter-spacing: -.01em; width: 100%; }
 .search input::placeholder { color: var(--muted); }
@@ -387,12 +429,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
   .nav__menu { display: grid; }
   .nav__links {
     position: absolute; top: 62px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 20px 18px;
-    background: var(--surface); border-radius: 24px; box-shadow: var(--glass-shadow), inset 0 1px var(--glint), inset 0 -1px var(--glass-edge);
+    /* Frosted glass like the bar, tinted more densely: a menu is read line by line.
+       (Fallback frost; with SVG backdrop filters the lens below replaces it.) */
+    background: linear-gradient(var(--glass-tint), var(--glass-tint)), color-mix(in srgb, var(--surface) var(--menu-density), transparent);
+    -webkit-backdrop-filter: blur(var(--frost-blur)); backdrop-filter: blur(var(--frost-blur));
+    border-radius: 24px; box-shadow: var(--glass-shadow), inset 0 1px var(--glint), inset 0 -1px var(--glass-edge);
     opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease);
   }
   .nav__links.is-open { opacity: 1; transform: none; pointer-events: auto; }
   .nav__links a { padding: 12px 4px; font-size: 17px; border-radius: 0; border-bottom: 1px solid var(--line); }
   .nav__links a.is-active { background: transparent; }
+  .nav__links > .seg-thumb { display: none; }
   .highlights { grid-template-columns: 1fr; }
   .hl { min-height: 0; }
 }
@@ -452,6 +499,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
     border-radius: inherit;
     mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
     mask-composite: exclude;
+    opacity: var(--glass-rim); /* rim reflection strength (knobs.css) */
   }
   .glass-reflection > canvas {
     position: absolute;
@@ -460,20 +508,67 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
     height: 100%;
   }
 }
+/* Pane colour and lens are drawn as ONE layer: the canvas fills the pane exactly,
+   carries the pane colour as its background (--glass-bg) and draws the lens over
+   it at --lens-mix (glass.js reads it into the canvas alpha). The pane itself
+   paints nothing, so every rounded edge is anti-aliased once; two stacked layers
+   each blend their own edge and the dark pane colour leaks out as a fringe. */
+@property --lens-mix { syntax: "<number>"; inherits: false; initial-value: .8; }
+.has-glass { --glass-bg: var(--surface); background-color: transparent !important; }
 .has-glass > .glass-layer {
-  position: absolute; inset: 1px 0; width: 100%; height: calc(100% - 2px);
+  position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: -1;
-  opacity: calc(.31 * var(--glass-transmission, 1));
+  background-color: var(--glass-bg);
+  transition: background-color .2s var(--ease);
+  --lens-mix: calc(var(--lens-mix-pane) * var(--glass-transmission));
 }
-.nav__inner.has-glass { background-color: var(--surface); }
-.nav__inner > .glass-layer { opacity: min(.8, .39 * var(--glass-transmission, 1)); }
-.btn--primary > .glass-layer { opacity: calc(.13 * var(--glass-transmission, 1)); }
-@media print { .glass-layer { display: none; } }
+/* The nav floats over the page itself, so unlike the cards it must let the content
+   that scrolls under it show through. Its backdrop lives on a pseudo-element, so the
+   nav does not become a backdrop root for its dropdown.
+   Lightly frosted glass under a tint (--nav-tint). The frost follows how a finely
+   roughened surface scatters light: a share passes straight through (sharp) and
+   the rest spreads into a soft halo, so shapes stay readable behind the glass
+   (--frost-* in knobs.css).
+   Fallback (no SVG backdrop filters): ::after blurs the backdrop and is drawn at the
+   scattered share over the sharp page, which mixes the same two parts; the fluid lens
+   sits on top. */
+.nav__inner, .nav__inner.has-glass { background-color: transparent; }
+.nav__inner::before, .nav__inner::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+}
+.nav__inner::before { z-index: -2; background: linear-gradient(var(--glass-tint), var(--glass-tint)), var(--nav-tint); }
+.nav__inner::after {
+  z-index: -3; opacity: calc(1 - var(--frost-clear));
+  -webkit-backdrop-filter: blur(var(--frost-blur));
+  backdrop-filter: blur(var(--frost-blur));
+}
+.nav__inner { --glass-bg: transparent; }
+.nav__inner > .glass-layer { --lens-mix: calc(var(--lens-mix-nav) * var(--glass-transmission)); }
+/* Chromium (glass.js sets --lens): one SVG filter frosts the backdrop (page and fluid
+   together) the same way and then refracts it with the cards' bevel. */
+.nav__inner.has-lens::before {
+  -webkit-backdrop-filter: var(--lens);
+  backdrop-filter: var(--lens);
+}
+.nav__inner.has-lens::after, .nav__inner.has-lens > .glass-layer { display: none; }
+/* Light frost leaves busy photos recognisable; a soft halo in the glass colour keeps
+   the nav's own labels legible without frosting the glass further. */
+.nav__inner.has-lens :is(.nav__brand, .nav__links a, .icon-btn) {
+  text-shadow: 0 0 2px var(--surface), 0 0 8px var(--surface), 0 0 14px var(--surface);
+}
+.nav__inner.has-lens .icon-btn svg { filter: drop-shadow(0 0 3px var(--surface)) drop-shadow(0 0 8px var(--surface)); }
+@media (max-width: 820px) {
+  .nav__links.has-lens { -webkit-backdrop-filter: var(--lens); backdrop-filter: var(--lens); }
+}
+.btn--primary > .glass-layer { --lens-mix: calc(var(--lens-mix-button) * var(--glass-transmission)); }
+@media print {
+  .glass-layer { display: none; }
+  .has-glass { background-color: var(--glass-bg) !important; }
+}
 [data-theme="dark"] :is(.hl, .tile, .pubyear__list, .pg, .timeline, .datasets) {
   --accent: #83caff;
   --purple: #e4a5ff;
 }
-.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn { border-color: transparent; }
 .btn.btn--primary {
   background-color: rgba(0, 105, 223, .8);
@@ -484,6 +579,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 /* Keep the outside shadow constant. Moving its blur bounds can invalidate
    rectangular tiles beyond a card when the fluid behind it is changing. */
 .pill-link:hover { background-color: var(--surface-3); }
+/* The same pane colours for glass panes, whose colour is drawn by the lens layer. */
+.btn.btn--primary { --glass-bg: rgba(0, 105, 223, .8); }
+.btn.btn--primary:hover { --glass-bg: var(--btn-hover); }
+.btn:not(.btn--primary):hover, .social a:hover, .pill-link:hover { --glass-bg: var(--surface-3); }
 /* Pills nested inside a glass card are tinted, not blurred a second time. */
 .fp__links .pill-link { background: var(--glass-2); box-shadow: inset 0 1px var(--glass-edge), inset 0 -1px var(--glass-hi); }
 .fp__links .pill-link:hover { background: var(--glass-3); }
